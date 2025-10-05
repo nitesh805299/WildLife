@@ -1,0 +1,115 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+     background-image: url(/img/nature6.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    
+} 
+.container{
+    width: 400px;
+    height: 500px;
+    padding: 20px;
+    /* border: 1px solid #ccc; */
+      box-shadow: inset 0 0 10px #7cd1ee;
+    
+    border-radius: 10px;
+    
+    background-color: rgba(254, 164, 100, 0.126);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+     }
+    h2{
+        color: white;
+        text-transform: uppercase;
+        padding: 20px 0;
+        font-size: 1.2rem;
+    }
+    .form-group{
+        width: 330px;
+        margin: 30px 0px;
+       
+        position: relative;
+        border-bottom: 3px solid white;
+    }
+    .form-group input{
+        width: 100%;
+        height: 40px;
+        border: none;
+        outline: none;
+        font-size: 1.2rem;
+        background: transparent;
+        color:white;
+        padding: 0 30px 0 10px;
+    }
+    .form-group label{
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        transform: translateY(-50%);
+        color: white;
+        font-size: 1.2rem;
+      
+    } input:focus + label,
+      input:valid + label{
+        top: -10px;
+      
+        transition: 0.5s;
+      }
+    .form-group i{
+        position: absolute;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+        color: white;
+        font-size: 1.2rem;
+    }
+
+    p{
+        text-align: center;
+        color: white;
+        padding: 10px 0; 
+
+    }
+    p>a{
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    p>a:hover{
+        text-decoration: underline;
+        font-style: italic;
+    }
+    .login{
+        width: 100%;
+        height: 40px;
+        border: none;
+        outline: none;
+        font-size: 1.5rem;
+        background-color: white;
+        color: gray;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 40px;
+        margin: 10px 0  ;
+
+    }
+    .login:hover{
+        background-color: rgba(0,0,0,0.3);
+        color: white;
+        transition: 0.5s;
+    }

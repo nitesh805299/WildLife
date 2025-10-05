@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Slider</title>
+     <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation -->
+    <div class="nav">
+      <div class="nav-logo">Wild-Life</div>
+      <div class="nav-menu">
+        <a href="#">Home</a>
+        <a href="login/login.html">Login/Signup</a>
+      </div>
+    </div>
+
+    <!-- Image Slider -->
+    <div class="home">
+      <img src="/img/right-arrow.png" class="arrow-right" alt="left" />
+      <div class="frame">
+        <div class="slider">
+          <img src="/img/nature3.jpg" class="img" alt="1" />
+          <img src="/img/nature5.jpg" class="img" alt="2" />
+          <img src="/img/nature6.jpg" class="img" alt="3" />
+          <img src="/img/nature7.jpg" class="img" alt="4" />
+        </div>
+      </div>
+      <img src="/img/right-arrow.png" class="arrow-left" alt="right" />
+    </div>
+
+    <!-- Shop Section -->
+    <div class="shop-section">
+      <div class="box">
+        <h2 class="shop-text">-:DEAR:-</h2>
+        <div class="box-img" style="background-image: url('/img/nature3.jpg');"></div>
+        <p class="shop-more">See more</p>
+         <!-- Star rating widget start -->
+          <div class="star-rating">
+             <span class="star" data-value="1">☆</span>
+             <span class="star" data-value="2">☆</span>
+             <span class="star" data-value="3">☆</span>
+             <span class="star" data-value="4">☆</span>
+             <span class="star" data-value="5">☆</span>
+         </div>
+        <!-- Star rating widget end -->
+      </div>
+
+      <div class="box">
+        <h2 class="shop-text">-:VALLEY:-</h2>
+        <div class="box-img" style="background-image: url('/img/nature5.jpg');"></div>
+        <p class="shop-more">See more</p>
+           <!-- Star rating widget start -->
+          <div class="star-rating">
+             <span class="star" data-value="1">☆</span>
+             <span class="star" data-value="2">☆</span>
+             <span class="star" data-value="3">☆</span>
+             <span class="star" data-value="4">☆</span>
+             <span class="star" data-value="5">☆</span>
+         </div>
+        <!-- Star rating widget end -->
+      </div>
+
+      <div class="box">
+        <h2 class="shop-text">-:LION:-</h2>
+        <div class="box-img" style="background-image: url('/img/nature7.jpg');"></div>
+        <p class="shop-more">See more</p>
+           <!-- Star rating widget start -->
+          <div class="star-rating">
+             <span class="star" data-value="1">☆</span>
+             <span class="star" data-value="2">☆</span>
+             <span class="star" data-value="3">☆</span>
+             <span class="star" data-value="4">☆</span>
+             <span class="star" data-value="5">☆</span>
+         </div>
+        <!-- Star rating widget end -->
+      </div>
+
+      <div class="box">
+        <h2 class="shop-text">-:LOTUS:-</h2>
+        <div class="box-img" style="background-image: url('/img/nature6.jpg');"></div>
+        <p class="shop-more">See more</p>
+           <!-- Star rating widget start -->
+          <div class="star-rating">
+             <span class="star" data-value="1">☆</span>
+             <span class="star" data-value="2">☆</span>
+             <span class="star" data-value="3">☆</span>
+             <span class="star" data-value="4">☆</span>
+             <span class="star" data-value="5">☆</span>
+         </div>
+        <!-- Star rating widget end -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="continue-journey">
+      <h3>Continue Your Journey</h3>
+      <p>Explore more categories like Finance, History, and Self-Help below.</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const slider = document.querySelector('.slider');
+      const arrowRight = document.querySelector('.arrow-right');
+      const arrowLeft = document.querySelector('.arrow-left');
+      const originalImages = Array.from(slider.querySelectorAll('.img'));
+      const imageWidth = originalImages[0].clientWidth;
+
+      // Clone first and last images
+      const firstClone = originalImages[0].cloneNode(true);
+      const lastClone = originalImages[originalImages.length - 1].cloneNode(true);
+
+      // Add clones
+      slider.appendChild(firstClone);
+      slider.insertBefore(lastClone, originalImages[0]);
+
+      const allImages = slider.querySelectorAll('img');
+      let currentIndex = 1;
+      slider.style.transform = `translateX(-${imageWidth * currentIndex}px)`;
+
+      function moveToIndex(index) {
+        slider.style.transition = 'transform 0.4s ease-in-out';
+        slider.style.transform = `translateX(-${imageWidth * index}px)`;
+      }
+
+      function jumpToIndex(index) {
+        slider.style.transition = 'none';
+        slider.style.transform = `translateX(-${imageWidth * index}px)`;
+        currentIndex = index;
+      }
+
+      arrowRight.addEventListener('click', () => {
+        if (currentIndex >= allImages.length - 1) return;
+        currentIndex++;
+        moveToIndex(currentIndex);
+      });
+
+      arrowLeft.addEventListener('click', () => {
+        if (currentIndex <= 0) return;
+        currentIndex--;
+        moveToIndex(currentIndex);
+      });
+
+      slider.addEventListener('transitionend', () => {
+        if (allImages[currentIndex].alt === "4") {
+          jumpToIndex(1);
+        }
+        if (allImages[currentIndex].alt === "1") {
+          jumpToIndex(allImages.length - 2);
+        }
+      });
+
+      // Optional: Resize fix on window resize
+      window.addEventListener('resize', () => {
+        const newWidth = slider.querySelector('.img').clientWidth;
+        slider.style.transition = 'none';
+        slider.style.transform = `translateX(-${newWidth * currentIndex}px)`;
+      });
+    });
+
+
+//     star rating widget script
+    document.addEventListener("DOMContentLoaded", function () {
+      const starRatings = document.querySelectorAll('.star-rating');
+
+      starRatings.forEach(starRating => {
+        const stars = starRating.querySelectorAll('.star');
+        let selectedRating = 0;
+
+        stars.forEach(star => {
+          star.addEventListener('click', () => {
+            selectedRating = parseInt(star.getAttribute('data-value'));
+            updateStars(stars, selectedRating);
+          });
+
+          star.addEventListener('mouseover', () => {
+            const hoverValue = parseInt(star.getAttribute('data-value'));
+            updateStars(stars, hoverValue);
+          });
+
+          star.addEventListener('mouseout', () => {
+            updateStars(stars, selectedRating);
+          });
+        });
+      });
+
+      function updateStars(stars, rating) {
+        stars.forEach(star => {
+          if (parseInt(star.getAttribute('data-value')) <= rating) {
+            star.textContent = '★'; // filled star
+          } else {
+            star.textContent = '☆'; // empty star
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

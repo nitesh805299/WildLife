@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogIn Page</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+     <div class="container">
+        <h2>login</h2>
+        <form action="#">
+            <div class="form-group">
+                <input type="text" required>
+                <label>Username</label>
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="form-group">
+                <input type="Email"  required>
+                <label>Email</label>
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="form-group">
+                <input type="password" required>
+                <label>Password</label>
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <p> <input type="checkbox"> Remember Me <a href="#">Forget Password</a></p>
+            <button type="submit" class="login">Login</button>
+             
+            <p>Don't have a Account? <a href="/Registration-Form/Registration-Form.html">Register</a></p>
+           </form>
+     </div>
+
+
+
+     <!-- Java Script -->
+
+     <script>
+          const form = document.getElementById('myForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+
+    const nameError = document.getElementById('name-error');
+    const emailError = document.getElementById('email-error');
+    const passwordError = document.getElementById('password-error');
+
+    function validateName() {
+      const val = nameInput.value.trim();
+      // ^[A-Za-z ]+$ → letters and spaces (agar spaces allowed ho)
+      // Agar spaces nahi chahiye, to /^[A-Za-z]+$/
+      const nameRegex = /^[A-Za-z ]+$/;
+      if (val === '') {
+        nameError.textContent = 'Name is required.';
+        nameInput.classList.add('invalid');
+        return false;
+      } else if (!nameRegex.test(val)) {
+        nameError.textContent = 'Name must contain letters only (no numbers or special characters).';
+        nameInput.classList.add('invalid');
+        return false;
+      }
+      nameError.textContent = '';
+      nameInput.classList.remove('invalid');
+      return true;
+    }
+
+    function validateEmail() {
+      const val = emailInput.value.trim();
+      // Simple email regex
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (val === '') {
+        emailError.textContent = 'Email is required.';
+        emailInput.classList.add('invalid');
+        return false;
+      } else if (!emailRegex.test(val)) {
+        emailError.textContent = 'Please enter a valid email address.';
+        emailInput.classList.add('invalid');
+        return false;
+      }
+      emailError.textContent = '';
+      emailInput.classList.remove('invalid');
+      return true;
+    }
+
+    function validatePassword() {
+      const val = passwordInput.value;
+      // Conditions:
+      // • At least 6 characters
+      // • At least one uppercase letter
+      // • At least one lowercase letter
+      // • At least one number
+      // • At least one special character
+      const minLen = 6;
+      const uppercaseRegex = /[A-Z]/;
+      const lowercaseRegex = /[a-z]/;
+      const numberRegex = /[0-9]/;
+      const specialCharRegex = /[!@#$%^&*(),.?":{}|<>]/;
+
+      if (val === '') {
+        passwordError.textContent = 'Password is required.';
+        passwordInput.classList.add('invalid');
+        return false;
+      }
+      if (val.length < minLen) {
+        passwordError.textContent = `Password must be at least ${minLen} characters long.`;
+        passwordInput.classList.add('invalid');
+        return false;
+      }
+      if (!uppercaseRegex.test(val)) {
+        passwordError.textContent = 'Password must contain at least one uppercase letter.';
+        passwordInput.classList.add('invalid');
+        return false;
+      }
+      if (!lowercaseRegex.test(val)) {
+        passwordError.textContent = 'Password must contain at least one lowercase letter.';
+        passwordInput.classList.add('invalid');
+        return false;
+      }
+      if (!numberRegex.test(val)) {
+        passwordError.textContent = 'Password must contain at least one number.';
+        passwordInput.classList.add('invalid');
+        return false;
+      }
+      if (!specialCharRegex.test(val)) {
+        passwordError.textContent = 'Password must contain at least one special character (e.g., !, @, #, $).';
+        passwordInput.classList.add('invalid');
+        return false;
+      }
+
+      passwordError.textContent = '';
+      passwordInput.classList.remove('invalid');
+      return true;
+    }
+
+    // Clear error message when user starts typing
+    nameInput.addEventListener('input', () => {
+      nameError.textContent = '';
+      nameInput.classList.remove('invalid');
+    });
+    emailInput.addEventListener('input', () => {
+      emailError.textContent = '';
+      emailInput.classList.remove('invalid');
+    });
+    passwordInput.addEventListener('input', () => {
+      passwordError.textContent = '';
+      passwordInput.classList.remove('invalid');
+    });
+
+    // Validate on blur
+    nameInput.addEventListener('blur', validateName);
+    emailInput.addEventListener('blur', validateEmail);
+    passwordInput.addEventListener('blur', validatePassword);
+
+    // On form submit
+    form.addEventListener('submit', function(event) {
+      const isNameValid = validateName();
+      const isEmailValid = validateEmail();
+      const isPasswordValid = validatePassword();
+
+      if (!(isNameValid && isEmailValid && isPasswordValid)) {
+        event.preventDefault(); // prevent form submission if any validation fails
+      }
+    });
+     </script>
+</body>
+</html>

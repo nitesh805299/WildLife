@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup Page</title>
+    <link rel="stylesheet" href="style.css">
+     <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+</head>
+<body>
+     <div class="container">
+        <h2>Registration-Form</h2>
+      
+               
+          
+        <form id="registration-form" onsubmit="validateForm(event)">
+
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name">
+                <p id="name-error" class="error-message"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+                <p id="email-error" class="error-message"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact Number</label>
+                <input type="tel" id="contact" name="contact">
+                <p id="contact-error" class="error-message"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender">
+                    <option value="" style="color: #888;">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+                <p id="gender-error" class="error-message"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password">
+                <p id="password-error" class="error-message"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm-password">
+                <p id="confirm-password-error" class="error-message"></p>
+            </div>
+
+            <button type="submit" class="submit-button">
+                Register Account
+            </button>
+            
+            <p class="login-link">
+                Already have an account? <a href="/login/login.html">Log In</a>
+            </p>
+        </form>
+            
+     </div>
+
+
+     <script>
+        function validateForm(event) {
+            event.preventDefault(); // Prevent form submission
+
+            // Clear previous error messages
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+
+            let isValid = true;
+
+            // Name validation
+            const name = document.getElementById('name').value.trim();
+            if (name === '') {
+                document.getElementById('name-error').textContent = 'Name is required.';
+                isValid = false;
+            }
+
+            // Email validation
+            const email = document.getElementById('email').value.trim();
+            const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (email === '') {
+                document.getElementById('email-error').textContent = 'Email is required.';
+                isValid = false;
+            } else if (!email.match(emailPattern)) {
+                document.getElementById('email-error').textContent = 'Invalid email format.';
+                isValid = false;
+            }
+
+            // Contact number validation
+            const contact = document.getElementById('contact').value.trim();
+            const contactPattern = /^\d{10}$/; // Example: 10 digit number
+            if (contact === '') {
+                document.getElementById('contact-error').textContent = 'Contact number is required.';
+                isValid = false;
+            } else if (!contact.match(contactPattern)) {
+                document.getElementById('contact-error').textContent = 'Invalid contact number.';
+                isValid = false;
+            }
+            // Gender validation    
+            const gender = document.getElementById('gender').value; 
+            if (gender === '') {
+                document.getElementById('gender-error').textContent = 'Please select your gender.';
+                isValid = false;        
+            }   
+            // Password validation
+            const password = document.getElementById('password').value;
+            if (password === '') {
+                document.getElementById('password-error').textContent = 'Password is required.';
+                isValid = false;
+            } else if (password.length < 6) {
+                document.getElementById('password-error').textContent = 'Password must be at least 6 characters.';
+                isValid = false;
+            }
+            // Confirm password validation
+            const confirmPassword = document.getElementById('confirm-password').value;
+            if (confirmPassword === '') {
+                document.getElementById('confirm-password-error').textContent = 'Please confirm your password.';
+                isValid = false;
+            } else if (confirmPassword !== password) {
+                document.getElementById('confirm-password-error').textContent = 'Passwords do not match.';
+                isValid = false;
+            }
+            if (isValid) {
+                alert('Registration successful!');
+                document.getElementById('registration-form').reset();
+            }  
+        } 
+            
+     </script>
+</body>
+</html>  
